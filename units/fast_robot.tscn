@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://di2bq7d4qcliu"]
+
+[ext_resource type="PackedScene" uid="uid://b2tmmmx2y7vq1" path="res://units/robot.tscn" id="1_pnrft"]
+[ext_resource type="Texture2D" uid="uid://ly4rvx7xim3g" path="res://assets/sprites/fast_robot.png" id="2_fwxd8"]
+
+[node name="FastRobot" unique_id=543192630 instance=ExtResource("1_pnrft")]
+speed = 170.0
+radius = 11.0
+color = Color(0.56078434, 0.827451, 1, 1)
+max_health = 10.0
+sprite_texture = ExtResource("2_fwxd8")

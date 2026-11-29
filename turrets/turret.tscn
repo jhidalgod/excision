@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://c7islwqhdevhp"]
 
 [ext_resource type="Script" uid="uid://b83l4c88h6q4w" path="res://turrets/turret.gd" id="1_amdcu"]
+[ext_resource type="Texture2D" uid="uid://dm4ul8xaoar85" path="res://assets/sprites/turret.png" id="2_4c5rk"]
+[ext_resource type="AudioStream" uid="uid://hj56d16shnxb" path="res://assets/audio/turret_shot.wav" id="2_gwjo0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gywyn"]
 
 [node name="Turret" type="Area2D" unique_id=1164978539]
 script = ExtResource("1_amdcu")
+sprite_texture = ExtResource("2_4c5rk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=378821263]
 shape = SubResource("CircleShape2D_gywyn")
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="." unique_id=906415132]
+stream = ExtResource("2_gwjo0")

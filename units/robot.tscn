@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://b2tmmmx2y7vq1"]
 
 [ext_resource type="Script" uid="uid://drqdkahmg5f4r" path="res://units/robot.gd" id="1_akj65"]
+[ext_resource type="AudioStream" uid="uid://dctsweonsyqt1" path="res://assets/audio/robot_attack.wav" id="2_4bw00"]
+[ext_resource type="Texture2D" uid="uid://dkxca4b3e5p5y" path="res://assets/sprites/robot.png" id="2_webco"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gywyn"]
 radius = 16.0
 
 [node name="Robot" type="Area2D" unique_id=543192630]
 script = ExtResource("1_akj65")
+sprite_texture = ExtResource("2_webco")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1037134112]
 shape = SubResource("CircleShape2D_gywyn")
+
+[node name="AttackSound" type="AudioStreamPlayer" parent="." unique_id=944651305]
+stream = ExtResource("2_4bw00")
