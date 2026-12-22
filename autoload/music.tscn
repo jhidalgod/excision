@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://2ex4uqwsjvbe"]
+
+[ext_resource type="AudioStream" uid="uid://dgypdjieyndff" path="res://assets/audio/music.mp3" id="1_f4yqm"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1030224024]
+stream = ExtResource("1_f4yqm")
+volume_db = -18.0
+autoplay = true

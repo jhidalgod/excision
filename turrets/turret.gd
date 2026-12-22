@@ -19,6 +19,7 @@ var reload_time: float = 0.0
 var flash: float = 0.0
 var health: float
 var sprite: Sprite2D = null
+var stun_time: float = 0.0 # Seconds left stunned. While stunned, the turret doesn't shoot or turn
 
 ## As soon as the turret appears, we execute this block.
 ## The first three lines create the circle of the turret.
@@ -38,6 +39,13 @@ func _ready() -> void:
 ## Gets the robot that has been the longest in range and shoots it.
 ## queue_redraw is called so the line pointing at the robot is shown and to show that the robot is advancing.
 func _process(delta: float) -> void:
+	if sprite:
+		# Darker while stunned
+		sprite.modulate = Color(0.5, 0.5, 0.5) if stun_time > 0 else Color.WHITE
+	if stun_time > 0:
+		stun_time -= delta
+		queue_redraw()
+		return # Skips aiming and shooting while stunned
 	reload_time -= delta
 	flash -= delta
 	var target := get_target()
@@ -94,6 +102,10 @@ func setup_sprite() -> void:
 	sprite.show_behind_parent = true
 	add_child(sprite)
 
+## Stuns the turret for the given seconds. Used by the stun ability.
+func stun(duration: float) -> void:
+	stun_time = duration
+
 ## Four things are drawn:
 ## A circle showing the turret's range.
 ## The rectangle of the turret.
@@ -119,3 +131,10 @@ func _draw() -> void:
 	var health_width: float = size * maxf(health, 0.0) / max_health
 	draw_rect(Rect2(-size / 2, bar_y, size, 5), Color(0.15, 0.15, 0.15))
 	draw_rect(Rect2(-size / 2, bar_y, health_width, 5), Color("7ee081"))
+	
+	#Stunned
+	if stun_time > 0:
+		# Dashed ring: 8 short arcs, so it looks different from the robots' shield
+		for i in 8:
+			var start := i * TAU / 8
+			draw_arc(Vector2.ZERO, size / 2 + 8, start, start + TAU / 16, 6, Color("8fd3ff"), 3.0)

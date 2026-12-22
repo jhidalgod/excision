@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://do1hrdaddnnp3"]
+
+[ext_resource type="Script" uid="uid://cgv41y43jhr3b" path="res://levels/level.gd" id="1_sd18g"]
+[ext_resource type="Texture2D" uid="uid://njq4a55uh6ga" path="res://assets/sprites/ground.png" id="2_vm7no"]
+[ext_resource type="Script" uid="uid://w7abfocop537" path="res://levels/path.gd" id="3_hbb88"]
+[ext_resource type="PackedScene" uid="uid://c7islwqhdevhp" path="res://turrets/turret.tscn" id="4_wcjpl"]
+[ext_resource type="Texture2D" uid="uid://byiy8ytrofgm0" path="res://assets/sprites/splash_turret.png" id="5_5orea"]
+[ext_resource type="Script" uid="uid://cdja27umxx3na" path="res://levels/core.gd" id="6_0ourt"]
+[ext_resource type="Texture2D" uid="uid://cw56a5o2ru4m0" path="res://assets/sprites/core.png" id="7_w200a"]
+[ext_resource type="AudioStream" uid="uid://c70vi3kpj5sjj" path="res://assets/audio/structure_destroyed.wav" id="8_uo0vl"]
+[ext_resource type="AudioStream" uid="uid://d0bfs5dule7fp" path="res://assets/audio/victory.wav" id="9_k2aru"]
+[ext_resource type="AudioStream" uid="uid://dwlwd6hqaingk" path="res://assets/audio/defeat.wav" id="10_ndgrd"]
+
+[sub_resource type="Curve2D" id="Curve2D_sd18g"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 330, 0, 0, 0, 0, 1180, 330)
+}
+point_count = 2
+
+[node name="Level2" type="Node2D" unique_id=1594492568]
+script = ExtResource("1_sd18g")
+show_instructions = false
+
+[node name="Background" type="TextureRect" parent="." unique_id=448366683]
+modulate = Color(0.43137255, 0.43137255, 0.43137255, 1)
+self_modulate = Color(0.91764706, 0.91764706, 0.91764706, 1)
+texture_filter = 2
+texture_repeat = 2
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_vm7no")
+stretch_mode = 1
+
+[node name="GroundTint" type="ColorRect" parent="." unique_id=1167025667]
+custom_minimum_size = Vector2(1280, 720)
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.11764706, 0.14509805, 0.1882353, 0.3137255)
+
+[node name="Paths" type="Node2D" parent="." unique_id=194415781]
+
+[node name="Path1" type="Path2D" parent="Paths" unique_id=539590734]
+curve = SubResource("Curve2D_sd18g")
+script = ExtResource("3_hbb88")
+color = Color(0.2901961, 0.32156864, 0.36862746, 1)
+
+[node name="Turrets" type="Node2D" parent="." unique_id=807974761]
+
+[node name="Turret1" parent="Turrets" unique_id=1164978539 instance=ExtResource("4_wcjpl")]
+position = Vector2(470, 230)
+
+[node name="Turret2" parent="Turrets" unique_id=162018172 instance=ExtResource("4_wcjpl")]
+position = Vector2(470, 430)
+
+[node name="Turret3" parent="Turrets" unique_id=1226563733 instance=ExtResource("4_wcjpl")]
+position = Vector2(870, 230)
+
+[node name="Turret4" parent="Turrets" unique_id=1313108939 instance=ExtResource("4_wcjpl")]
+position = Vector2(870, 430)
+damage = 15.0
+fire_rate = 0.5
+max_health = 250.0
+splash_radius = 60.0
+sprite_texture = ExtResource("5_5orea")
+
+[node name="Units" type="Node2D" parent="." unique_id=1510967121]
+
+[node name="Core" type="Node2D" parent="." unique_id=679243174]
+position = Vector2(1180, 330)
+script = ExtResource("6_0ourt")
+max_health = 60.0
+sprite_texture = ExtResource("7_w200a")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=766932721]
+
+[node name="UnitsBar" type="HBoxContainer" parent="HUD" unique_id=1536261144]
+custom_minimum_size = Vector2(0, 70)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="RobotButton" type="Button" parent="HUD/UnitsBar" unique_id=130320500]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+tooltip_text = "Sends a robot along the path. Robots stop to attack nearby structures. Cost: 2 energy."
+text = "Robot (2⚡)"
+
+[node name="FastRobotButton" type="Button" parent="HUD/UnitsBar" unique_id=1767979343]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+tooltip_text = "Fast and cheap, but fragile. Cost: 1 energy."
+text = "Fast robot (1⚡)"
+
+[node name="ShieldButton" type="Button" parent="HUD/UnitsBar" unique_id=1189054793]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+tooltip_text = "Gives every robot on the map a shield that blocks the next hit. Cost: 2 energy. Once per level."
+text = "Shield (2⚡)"
+
+[node name="StunButton" type="Button" parent="HUD/UnitsBar" unique_id=1271068267]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+tooltip_text = "Click on the map to stun every turret in the circle for 3 seconds. Right click cancels. Once per level."
+text = "Stun (3⚡)"
+
+[node name="EndRoundButton" type="Button" parent="HUD/UnitsBar" unique_id=1212475557]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+tooltip_text = "Ends the current round. Energy is fully recharged at the start of each round."
+text = "End round"
+
+[node name="Spacer" type="Control" parent="HUD/UnitsBar" unique_id=1449948367]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MenuButton" type="Button" parent="HUD/UnitsBar" unique_id=742180370]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+text = "Main menu"
+
+[node name="StartPanel" type="PanelContainer" parent="HUD" unique_id=1278241529]
+custom_minimum_size = Vector2(560, 320)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -160.0
+offset_right = 280.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="HUD/StartPanel" unique_id=1920218913]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUD/StartPanel/Content" unique_id=558954744]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Objective"
+horizontal_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="HUD/StartPanel/Content" unique_id=29549309]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "Destroy every AI structure (turrets and core) before the last round ends. Send robots from the bottom bar: each one costs energy, which recharges at the start of every round."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="HUD/StartPanel/Content" unique_id=952719731]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+text = "Start"
+
+[node name="EndPanel" type="PanelContainer" parent="HUD" unique_id=179006579]
+custom_minimum_size = Vector2(420, 260)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -130.0
+offset_right = 210.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="HUD/EndPanel" unique_id=994265488]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="NextButton" type="Button" parent="HUD/EndPanel/Content" unique_id=1844568491]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+text = "Next level"
+
+[node name="ResultLabel" type="Label" parent="HUD/EndPanel/Content" unique_id=1603396508]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Victory!"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="HUD/EndPanel/Content" unique_id=1013076899]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+text = "Retry"
+
+[node name="EndMenuButton" type="Button" parent="HUD/EndPanel/Content" unique_id=550795686]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+text = "Menu"
+
+[node name="TopBar" type="HBoxContainer" parent="HUD" unique_id=833706908]
+custom_minimum_size = Vector2(0, 70)
+theme_override_constants/separation = 10
+
+[node name="EnergyLabel" type="Label" parent="HUD/TopBar" unique_id=275259075]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Energy: 10"
+vertical_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="HUD/TopBar" unique_id=395610291]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
+[node name="DestroyedSound" type="AudioStreamPlayer" parent="." unique_id=1860366389]
+stream = ExtResource("8_uo0vl")
+volume_db = -14.0
+
+[node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=1901109358]
+stream = ExtResource("9_k2aru")
+
+[node name="DefeatSound" type="AudioStreamPlayer" parent="." unique_id=712010995]
+stream = ExtResource("10_ndgrd")
+volume_db = -16.0
+
+[node name="AimPreview" type="Node2D" parent="." unique_id=779296092]

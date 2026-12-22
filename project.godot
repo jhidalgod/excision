@@ -12,8 +12,12 @@ config_version=5
 
 config/name="Excision"
 run/main_scene="uid://n3ho6r4u245i"
-config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="uid://cw56a5o2ru4m0"
+
+[autoload]
+
+Music="*uid://2ex4uqwsjvbe"
 
 [display]
 

@@ -17,6 +17,7 @@ var target = null # Structure the robot is currently attacking
 var reload_time: float = 0.0
 var flash: float = 0.2
 var sprite: Sprite2D = null
+var shielded: bool = false # A shield absorbs the next hit completely
 
 # The robot is added to the "robots" group, so turrets can shoot them, but not other turrets.
 func _ready() -> void:
@@ -68,6 +69,10 @@ func find_target() -> Node2D:
 			closest_distance = d
 	return closest
 
+## Gives the robot a shield that absorbs the next hit. Used by the shield ability.
+func give_shield() -> void:
+	shielded = true
+
 ## Attacks the target when the reload time has finished.
 func attack() -> void:
 	if reload_time <= 0:
@@ -79,14 +84,15 @@ func attack() -> void:
 # Substract the damage received to the health of the robot
 #redraw it's healthbar and remove the robot if the health is 0
 func receive_damage(amount: float) -> void:
+	if shielded:
+		shielded = false # The shield breaks and the hit does no damage
+		return
 	health -= amount
 	queue_redraw()
 	if health <= 0:
 		queue_free()
 
-
 func reach_core() -> void:
-	print("A robot has reached the core")
 	queue_free()
 
 ## Creates the sprite from the chosen image, scaled to the size of the robot.
@@ -111,3 +117,5 @@ func _draw() -> void:
 	var health_width : float = radius * 2 * maxf(health, 0) / max_health
 	draw_rect(Rect2(-radius, y, radius * 2, 5), Color(0.15, 0.15, 0.15))
 	draw_rect(Rect2(-radius, y, health_width, 5), Color("7ee081"))
+	if shielded:
+		draw_arc(Vector2.ZERO, radius + 6, 0, TAU, 32, Color("8fd3ff"), 3.0)

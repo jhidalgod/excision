@@ -9,6 +9,8 @@ radius = 16.0
 
 [node name="Robot" type="Area2D" unique_id=543192630]
 script = ExtResource("1_akj65")
+speed = 130.0
+max_health = 60.0
 sprite_texture = ExtResource("2_webco")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1037134112]
@@ -16,3 +18,4 @@ shape = SubResource("CircleShape2D_gywyn")
 
 [node name="AttackSound" type="AudioStreamPlayer" parent="." unique_id=944651305]
 stream = ExtResource("2_4bw00")
+volume_db = -20.0

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5uc1njhite1o"]
 
-[ext_resource type="Script" uid="uid://cgv41y43jhr3b" path="res://levels/level_1.gd" id="1_bt44k"]
+[ext_resource type="Script" uid="uid://cgv41y43jhr3b" path="res://levels/level.gd" id="1_bt44k"]
+[ext_resource type="Texture2D" uid="uid://njq4a55uh6ga" path="res://assets/sprites/ground.png" id="2_08mmt"]
 [ext_resource type="Script" uid="uid://w7abfocop537" path="res://levels/path.gd" id="2_bt44k"]
 [ext_resource type="PackedScene" uid="uid://c7islwqhdevhp" path="res://turrets/turret.tscn" id="3_n46q3"]
 [ext_resource type="Script" uid="uid://cdja27umxx3na" path="res://levels/core.gd" id="4_kx6l7"]
@@ -18,11 +19,25 @@ point_count = 12
 
 [node name="Level1" type="Node2D" unique_id=1594492568]
 script = ExtResource("1_bt44k")
+next_level = "uid://do1hrdaddnnp3"
 
-[node name="Background" type="ColorRect" parent="." unique_id=813075077]
+[node name="Background" type="TextureRect" parent="." unique_id=448366683]
+modulate = Color(0.43137255, 0.43137255, 0.43137255, 1)
+self_modulate = Color(0.91764706, 0.91764706, 0.91764706, 1)
+texture_filter = 2
+texture_repeat = 2
 offset_right = 1280.0
 offset_bottom = 720.0
-color = Color(0.11764706, 0.14509805, 0.1882353, 1)
+mouse_filter = 2
+texture = ExtResource("2_08mmt")
+stretch_mode = 1
+
+[node name="GroundTint" type="ColorRect" parent="." unique_id=1167025667]
+custom_minimum_size = Vector2(1280, 720)
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.11764706, 0.14509805, 0.1882353, 0.3137255)
 
 [node name="Paths" type="Node2D" parent="." unique_id=194415781]
 
@@ -53,6 +68,7 @@ position = Vector2(918, 237)
 [node name="Core" type="Node2D" parent="." unique_id=679243174]
 position = Vector2(1167, 348)
 script = ExtResource("4_kx6l7")
+max_health = 60.0
 sprite_texture = ExtResource("6_3sk1a")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=766932721]
@@ -67,19 +83,6 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 10
 
-[node name="EnergyLabel" type="Label" parent="HUD/UnitsBar" unique_id=1229623270]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Energy: 10"
-vertical_alignment = 1
-
-[node name="RoundLabel" type="Label" parent="HUD/UnitsBar" unique_id=19006217]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-vertical_alignment = 1
-
 [node name="RobotButton" type="Button" parent="HUD/UnitsBar" unique_id=130320500]
 custom_minimum_size = Vector2(160, 60)
 layout_mode = 2
@@ -91,6 +94,18 @@ custom_minimum_size = Vector2(160, 60)
 layout_mode = 2
 tooltip_text = "Fast and cheap, but fragile. Cost: 1 energy."
 text = "Fast robot (1⚡)"
+
+[node name="ShieldButton" type="Button" parent="HUD/UnitsBar" unique_id=2012410521]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+tooltip_text = "Gives every robot on the map a shield that blocks the next hit. Cost: 2 energy. Once per level."
+text = "Shield (2⚡)"
+
+[node name="StunButton" type="Button" parent="HUD/UnitsBar" unique_id=1036336864]
+custom_minimum_size = Vector2(160, 60)
+layout_mode = 2
+tooltip_text = "Click on the map to stun every turret in the circle for 3 seconds. Right click cancels. Once per level."
+text = "Stun (3⚡)"
 
 [node name="EndRoundButton" type="Button" parent="HUD/UnitsBar" unique_id=1212475557]
 custom_minimum_size = Vector2(160, 60)
@@ -169,6 +184,11 @@ theme_override_font_sizes/font_size = 40
 text = "Victory!"
 horizontal_alignment = 1
 
+[node name="NextButton" type="Button" parent="HUD/EndPanel/Content" unique_id=1844568491]
+custom_minimum_size = Vector2(240, 60)
+layout_mode = 2
+text = "Next level"
+
 [node name="RetryButton" type="Button" parent="HUD/EndPanel/Content" unique_id=1013076899]
 custom_minimum_size = Vector2(240, 60)
 layout_mode = 2
@@ -179,13 +199,36 @@ custom_minimum_size = Vector2(240, 60)
 layout_mode = 2
 text = "Menu"
 
+[node name="TopBar" type="HBoxContainer" parent="HUD" unique_id=1935531094]
+custom_minimum_size = Vector2(0, 70)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 31.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="EnergyLabel" type="Label" parent="HUD/TopBar" unique_id=236112711]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Energy: 10"
+vertical_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="HUD/TopBar" unique_id=1851918170]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+
 [node name="DestroyedSound" type="AudioStreamPlayer" parent="." unique_id=1860366389]
 stream = ExtResource("5_gwceb")
-volume_db = -3.0
+volume_db = -14.0
 
 [node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=1901109358]
 stream = ExtResource("6_l53as")
 
 [node name="DefeatSound" type="AudioStreamPlayer" parent="." unique_id=712010995]
 stream = ExtResource("7_3sk1a")
-volume_db = 8.0
+volume_db = -16.0
+
+[node name="AimPreview" type="Node2D" parent="." unique_id=1960804670]
